@@ -1,0 +1,13 @@
+services:
+  floci:
+    image: floci/floci:1.5.31-compat
+    container_name: floci
+    ports:
+      - "4566:4566"
+    volumes:
+      # 初期化フック（https://floci.io/floci/configuration/initialization-hooks/）
+      - ./init/ready.d:/etc/floci/init/ready.d:ro
+    environment:
+      AWS_DEFAULT_REGION: ap-northeast-1
+      AWS_ACCESS_KEY_ID: dummy
+      AWS_SECRET_ACCESS_KEY: dummy
