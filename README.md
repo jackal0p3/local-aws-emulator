@@ -1,44 +1,49 @@
 # local-aws-emulator
 
-ローカル AWS エミュレーターの動作確認用のプロジェクト
+ローカル AWS エミュレーターの動作確認用のプロジェクトです。
 
-## floci
+## Floci
 
-- 使い方は公式ページの [Docs](ttps://floci.io/floci/) か [GitHub](https://github.com/floci-io/floci) の README が参考になる。
+### 公式
 
-- [Docker Hub](https://hub.docker.com/r/floci/floci) から使用可能な Docker Image を選ぶ際、各 Image の用途については [Docker Images](https://floci.io/floci/configuration/docker-images/) が参考になる。
+- [HP](https://floci.io/aws/) (ドキュメントもあり)
+- [GitHub](https://github.com/floci-io/floci)
+- [Docker Hub](https://hub.docker.com/r/floci/floci) 
+  - [Docker Images](https://floci.io/floci/configuration/docker-images/) (各イメージの用途)
 
 ### 起動方法
 
-```sh
+```bash
 cd ./floci
 docker compose up
 ```
 
-### AWS CLI でのアクセス例
+### AWS CLI 実行例
 
-#### 前提
+#### 前提条件
 
-floci 用の AWS CLI Profile が定義されていること。
+- floci 用の AWS CLI Profile が定義されていること
+
+##### 設定例
 
 - ~/.aws/config
 
-    ```
+    ```ini
     [profile floci]
     region = ap-northeast-1
     ```
 
 - ~/.aws/credentials
 
-    ```
+    ```ini
     [floci]
     aws_access_key_id = dummy
     aws_secret_access_key = dummy
     ```
 
-### CLI 実行例
+#### S3 の場合:
 
-```sh
+```bash
 # S3 バケット一覧表示
 aws s3 ls --recursive --profile floci --endpoint-url http://localhost:4566
 # S3 バケット内のオブジェクト一覧表示
