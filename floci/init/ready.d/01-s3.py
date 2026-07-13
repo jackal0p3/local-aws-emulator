@@ -2,7 +2,7 @@
 import boto3
 
 # S3 バケット作成
-s3 = boto3.client("s3")
+s3 = boto3.client("s3", region_name='ap-northeast-1')
 s3.create_bucket(Bucket="master")
 s3.create_bucket(Bucket="uploads")
 
