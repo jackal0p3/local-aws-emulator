@@ -53,6 +53,15 @@ aws s3 ls s3://master --recursive --profile floci --endpoint-url http://localhos
 aws s3 ls s3://uploads --recursive --profile floci --endpoint-url http://localhost:4566
 ```
 
+#### Secrets Manager の場合:
+
+```bash
+# シークレット一覧表示
+aws secretsmanager list-secrets --profile floci --endpoint-url http://localhost:4566
+# シークレット値取得
+aws secretsmanager get-secret-value --secret-id myapp/db-credentials --profile floci --endpoint-url http://localhost:4566
+```
+
 ## Floci UI
 
 ### 公式
