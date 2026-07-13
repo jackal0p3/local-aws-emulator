@@ -93,11 +93,23 @@ echo "DOCKER_SOCK_GID=$(colima ssh -- getent group docker | cut -d: -f3)" > .env
 
 #### Docker Desktop / Rancher Desktop の場合:
 
+##### Mac の場合:
+
 ```bash
 cd ./floci
 echo "DOCKER_SOCK_GID=$(docker run --rm -v /var/run/docker.sock:/var/run/docker.sock alpine stat -c '%g' /var/run/docker.sock)" > .env
 ```
-> Windows PowerShell の場合は改行方法や引用符の扱いが異なる場合があります。WSL2 の bash ターミナルからの実行を推奨します。
+
+##### Windows の場合:
+
+```bash
+# GitBash から実行します
+# パス変換を `MSYS_NO_PATHCONV=1` によって無効にします
+cd ./floci
+echo "DOCKER_SOCK_GID=$(MSYS_NO_PATHCONV=1 docker run --rm -v /var/run/docker.sock:/var/run/docker.sock alpine stat -c '%g' /var/run/docker.sock)" > .env
+```
+
+> Windows の場合は PowerShell のバージョンによっては、UTF-16LE の文字コードで書き出されてしまうことがあるため、GitBash からの実行を推奨します。
 
 ### 起動方法
 
