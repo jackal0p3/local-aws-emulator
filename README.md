@@ -33,6 +33,7 @@ docker compose up
     ```ini
     [profile floci]
     region = ap-northeast-1
+    endpoint_url = http://localhost:4566
     ```
 
 - ~/.aws/credentials
@@ -47,19 +48,28 @@ docker compose up
 
 ```bash
 # S3 バケット一覧表示
-aws s3 ls --recursive --profile floci --endpoint-url http://localhost:4566
+aws s3 ls --recursive --profile floci
 # S3 バケット内のオブジェクト一覧表示
-aws s3 ls s3://master --recursive --profile floci --endpoint-url http://localhost:4566
-aws s3 ls s3://uploads --recursive --profile floci --endpoint-url http://localhost:4566
+aws s3 ls s3://master --recursive --profile floci
+aws s3 ls s3://uploads --recursive --profile floci
 ```
 
 #### Secrets Manager の場合:
 
 ```bash
 # シークレット一覧表示
-aws secretsmanager list-secrets --profile floci --endpoint-url http://localhost:4566
+aws secretsmanager list-secrets --profile floci
 # シークレット値取得
-aws secretsmanager get-secret-value --secret-id myapp/db-credentials --profile floci --endpoint-url http://localhost:4566
+aws secretsmanager get-secret-value --secret-id myapp/db-credentials --profile floci
+```
+
+#### Lambda の場合:
+
+```bash
+# Lambda 関数一覧表示
+aws lambda list-functions --profile floci --profile floci
+# Lambda 関数の実行
+aws lambda invoke --function-name hello-lambda response.json --profile floci
 ```
 
 ## Floci UI
