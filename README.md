@@ -67,7 +67,7 @@ aws secretsmanager get-secret-value --secret-id myapp/db-credentials --profile f
 
 ```bash
 # Lambda 関数一覧表示
-aws lambda list-functions --profile floci --profile floci
+aws lambda list-functions --profile floci
 # Lambda 関数の実行
 aws lambda invoke --function-name hello-lambda response.json --profile floci
 ```
@@ -82,26 +82,26 @@ aws lambda invoke --function-name hello-lambda response.json --profile floci
 
 Floci UI は、`floci` コンテナから `floci/floci-ui`(latest) コンテナをサイドカーとしてオンデマンドで起動されます。
 
-### Docker ソケットへのアクセス権限について
+### 起動方法
 
-上記の起動仕様の通り、`floci` コンテナは Docker 操作を行うために `/var/run/docker.sock` へのアクセス権限が必要です。
+#### 前提条件
 
-このソケットは通常 `root:docker` が所有しており、`docker` グループに属するユーザー(またはプロセス)のみアクセスできます。
+- 「`.env` の設定手順」が設定済みであること
+- `floci` のコンテナが起動していること
 
-`docker` グループのGID(グループID)は環境によって異なるため、`compose.yaml` にはハードコードせず、`.env` ファイルで各自の環境の値を指定できるようにしています。
+#### 起動手順
 
-```yaml
-group_add:
-  - "${DOCKER_SOCK_GID:-65534}"
-```
-
-`.env` に `DOCKER_SOCK_GID` を設定していない場合、デフォルトで `65534`(`nogroup`、権限を持たない安全なグループ)が使われます。この場合 `docker compose up` 自体はエラーなく起動しますが、floci から Docker ソケットへのアクセスはできません。
-
-Floci UI を使用する場合は、以下の手順で自分の環境の GID を `.env` に設定してください。
+1. ブラウザで http://localhost:4566 にアクセスする
+1. 「Open Floci UI →」のボタンをクリックする
+![floci-local-page.png](docs/images/floci-local-page.png)
+1. Floci UI(Web コンソール)が表示される
+![alt text](docs/images/floci-ui-page.png)
 
 ### `.env` の設定手順
 
-プロジェクトルートに `.env` ファイルを作成し、`docker` グループの GID を設定します。
+- プロジェクトルートに `.env` ファイルを作成し、`docker` グループの GID を設定します。
+
+- 設定の理由は、下記の「Docker ソケットへのアクセス権限について」を参照。
 
 #### Colima の場合:
 
@@ -130,17 +130,19 @@ echo "DOCKER_SOCK_GID=$(MSYS_NO_PATHCONV=1 docker run --rm -v /var/run/docker.so
 
 > Windows の場合は PowerShell のバージョンによっては、UTF-16LE の文字コードで書き出されてしまうことがあるため、GitBash からの実行を推奨します。
 
-### 起動方法
+### Docker ソケットへのアクセス権限について
 
-#### 前提条件
+上記の起動仕様の通り、`floci` コンテナは Docker 操作を行うために `/var/run/docker.sock` へのアクセス権限が必要です。
 
-- 「`.env` の設定手順」が設定済みであること
-- `floci` のコンテナが起動していること
+このソケットは通常 `root:docker` が所有しており、`docker` グループに属するユーザー(またはプロセス)のみアクセスできます。
 
-#### 起動手順
+`docker` グループのGID(グループID)は環境によって異なるため、`compose.yaml` にはハードコードせず、`.env` ファイルで各自の環境の値を指定できるようにしています。
 
-1. ブラウザで http://localhost:4566 にアクセスする
-1. 「Open Floci UI →」のボタンをクリックする
-![floci-local-page.png](docs/images/floci-local-page.png)
-1. Floci UI(Web コンソール)が表示される
-![alt text](docs/images/floci-ui-page.png)
+```yaml
+group_add:
+  - "${DOCKER_SOCK_GID:-65534}"
+```
+
+`.env` に `DOCKER_SOCK_GID` を設定していない場合、デフォルトで `65534`(`nogroup`、権限を持たない安全なグループ)が使われます。この場合 `docker compose up` 自体はエラーなく起動しますが、floci から Docker ソケットへのアクセスはできません。
+
+Floci UI を使用する場合は、以下の手順で自分の環境の GID を `.env` に設定してください。

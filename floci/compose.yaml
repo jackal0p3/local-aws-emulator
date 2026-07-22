@@ -12,9 +12,9 @@ services:
     environment:
       FLOCI_DEFAULT_REGION: ap-northeast-1
     group_add:
-      # dockerソケット(/var/run/docker.sock)は root:docker 所有でパーミッションが 660(グループのみ読み書き可)になっている環境が多い。
-      # loci コンテナ内のプロセスは非rootで動いているため、明示的に docker グループに参加させないと "Permission denied" (BindException) で接続に失敗する。
-      # docker グループのGIDは環境(Colima/Docker Desktop/Rancher Desktop等)によって異なる可能性があるため、ハードコードせず .env ファイルで各自の値を指定する運用にしている。
+      # docker ソケット(/var/run/docker.sock)は root:docker 所有でパーミッションが 660(グループのみ読み書き可)になっている環境が多い。
+      # floci コンテナ内のプロセスは非 root で動いているため、明示的に docker グループに参加させないと "Permission denied" (BindException) で接続に失敗する。
+      # docker グループの GID は環境(Colima/Docker Desktop/Rancher Desktop等)によって異なる可能性があるため、ハードコードせず .env ファイルで各自の値を指定する運用にしている。
       # 未指定の場合は nogroup(権限を持たない汎用グループ)を指定する。
       # → 詳細は README.md を参照。
       - ${DOCKER_SOCK_GID:-65534}
